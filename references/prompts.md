@@ -1,6 +1,5 @@
 # Enrichment prompts and schema
 
-Prompt version: 2. Prose only: the hash is the version.
 
 The hash is the version. It is derived from the prompt text below, so it cannot drift from it; two reports carrying different hashes were produced by different prompts and are not comparable.
 

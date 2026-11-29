@@ -9,7 +9,6 @@
   cause. `references/prompts.md` states the rule in the prompt and as validation
   gate 8, with one reportable and one non-reportable example; `SKILL.md` adds it
   to "What you must never do".
-- Prompt version 2. The version line is prose only: the hash stays derived from
   the prompt text, so this change moves the hash and findings from an earlier
   prompt are not comparable.
 
