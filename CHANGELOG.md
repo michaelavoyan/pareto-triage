@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.3
+
+- Phase 2 findings must be demonstrable from the candidate site's own `source`.
+  A caller, a caller's contract, or code outside the site is not evidence, and a
+  finding that requires unseen code to be wrong is dropped. A blind second review
+  of five phase-2 findings agreed on two and rejected three for exactly this
+  cause. `references/prompts.md` states the rule in the prompt and as validation
+  gate 8, with one reportable and one non-reportable example; `SKILL.md` adds it
+  to "What you must never do".
+  the prompt text, so this change moves the hash and findings from an earlier
+  prompt are not comparable.
+
 ## 0.6.2
 
 - Secret rules no longer report example configuration. A file whose path marks

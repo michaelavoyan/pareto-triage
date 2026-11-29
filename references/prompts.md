@@ -1,5 +1,6 @@
 # Enrichment prompts and schema
 
+
 The hash is the version. It is derived from the prompt text below, so it cannot drift from it; two reports carrying different hashes were produced by different prompts and are not comparable.
 
 The hash is computed from the fenced prompt below plus the category list, with whitespace normalised, and pinned in `ranked.json` as `prompt: {version, hash}` and in the report subtitle. `validate` refuses records stamped with another hash, and `rank` refuses them again, because a mixed-prompt ranking is not a measurement.
@@ -45,12 +46,21 @@ For each category that applies, return an object with:
   silence         1-3, how quietly it fails
 
 Rules:
+- A finding must be demonstrable from this site's `source` alone. Callers,
+  callers' contracts, and code outside the site are not evidence. If the defect
+  requires the caller to be wrong, do not report it.
 - No evidence, no finding. If you cannot quote it, it does not exist.
 - No counter_evidence, no finding. If you cannot say why it might be fine,
   you have not understood the code.
 - Do not report style, naming, dead code, or missing tests.
 - Do not infer runtime behaviour you cannot see in the source.
 - Return [] if nothing applies. An empty result is a correct result.
+
+Examples:
+- Reportable: `try { await send() } catch (e) {}` — the swallowed exception is
+  in this body.
+- Not reportable: `db.insert(row)` is non-atomic only if an unseen caller fails
+  to open a transaction — the defect is in the caller.
 ```
 
 Run one call per site. Do not batch sites into one prompt — cross-contamination produces findings attributed to the wrong file.
@@ -86,6 +96,11 @@ Validation gates enforced by `pareto-triage validate`:
 5. `reach`, `blast`, `silence` must be inside their ranges. Do not send `effort` — it is derived by `rank` from the rubric, and a record carrying one is rejected.
 6. `detector` must be `llm`.
 7. `confidence` must be `low` or `med` — the model never earns `high`.
+8. A finding must be demonstrable from the site's own `source`. Statements about
+   callers, callers' contracts, or code outside the site are not evidence. If the
+   defect requires the caller to be wrong, reject the finding. The quote gates
+   above prove a line exists in the site, not that the defect does; this gate
+   rejects a quote whose only defect lives in code the site does not contain.
 
 A record failing any gate is rejected with a reason. Do not hand-edit a rejected record to pass; re-read the code.
 

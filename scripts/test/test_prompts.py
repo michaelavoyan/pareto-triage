@@ -9,7 +9,8 @@ HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent
 CLI = SCRIPTS / "pareto-triage.py"
 FIXTURES = SCRIPTS.parent / "fixtures"
-PROMPTS = SCRIPTS.parent / "references" / "prompts.md"
+ROOT = SCRIPTS.parent
+PROMPTS = ROOT / "references" / "prompts.md"
 
 sys.path.insert(0, str(SCRIPTS))
 from lib.prompts import identity  # noqa: E402
@@ -47,6 +48,18 @@ class IdentityTests(unittest.TestCase):
 
     def test_missing_file_is_not_an_exception(self):
         self.assertEqual(identity("/nonexistent/prompts.md"), {"hash": None})
+
+
+class SourceOnlyEvidenceTests(unittest.TestCase):
+    """A finding must be provable from the site's own source, not unseen callers."""
+
+    def test_prompt_states_the_source_only_rule(self):
+        text = (ROOT / "references" / "prompts.md").read_text(encoding="utf-8")
+        self.assertIn("requires the caller to be wrong", text)
+
+    def test_skill_forbids_findings_that_need_unseen_code_to_be_wrong(self):
+        text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("only exists if unseen code is wrong", text)
 
 
 class ReportingTests(unittest.TestCase):

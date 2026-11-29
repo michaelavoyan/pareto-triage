@@ -66,6 +66,7 @@ Phase 2 is the only step where you exercise judgment. Everything else is determi
 
 - Claim "80% of the value" or "the Pareto set" as if it were given. Report the measured concentration (`c20`), the verdict word, and the effort-for-impact ladder — those are measurements, and the ladder is what makes a non-shortcut report useful. State them as measured ratios; never as an assumption.
 - Score without citing a line.
+- Report a finding that only exists if unseen code is wrong. A caller, a caller's contract, or code outside the site is not evidence; the site's own `source` must show the defect.
 - Estimate hours, engineer-weeks, or money. Effort is an ordinal band (1–5) plus drivers.
 - Edit the user's working tree. Verification happens in an isolated worktree.
 - Mark a cluster verified without a probe that ran and failed. "Reproduced" is not "fixed".
